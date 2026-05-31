@@ -1,14 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox spacing="10" alignment="TOP_CENTER" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.p2p.ui.MainController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
 
-</AnchorPane>
+    <!-- Заголовок -->
+    <Label text="P2P Голосовой Чат" textAlignment="CENTER">
+        <font>
+            <Font size="24" name="Arial Bold"/>
+        </font>
+    </Label>
+    <Label text="Вариант 3: Запись разговора" textAlignment="CENTER" style="-fx-text-fill: gray;">
+        <font>
+            <Font size="12"/>
+        </font>
+    </Label>
+
+    <Separator/>
+
+    <!-- Панель настроек -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Никнейм:" prefWidth="60"/>
+        <TextField fx:id="nicknameField" text="User" prefWidth="150"/>
+
+        <Label text="Порт:" prefWidth="40"/>
+        <TextField fx:id="portField" text="5000" prefWidth="80"/>
+
+        <Button fx:id="startButton" text="Запустить сервис" prefWidth="130" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button fx:id="stopButton" text="Остановить" prefWidth="100" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Заголовок списка -->
+    <HBox alignment="CENTER_LEFT">
+        <Label text="Доступные пользователи:" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Двойной клик для звонка" style="-fx-text-fill: gray; -fx-font-size: 11px;"/>
+    </HBox>
+
+    <!-- Список пользователей -->
+    <ListView fx:id="peersList" prefHeight="280" style="-fx-border-color: #cccccc; -fx-border-radius: 5px;"/>
+
+    <!-- Кнопки управления звонком -->
+    <HBox spacing="20" alignment="CENTER">
+        <Button fx:id="callButton" text="📞  ПОЗВОНИТЬ" prefWidth="140" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;">
+            <font>
+                <Font size="14"/>
+            </font>
+        </Button>
+        <Button fx:id="endCallButton" text="✕  ЗАВЕРШИТЬ" prefWidth="140" style="-fx-background-color: #ff9800; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+        <Button fx:id="recordButton" text="●  ЗАПИСЬ" prefWidth="140" style="-fx-background-color: #9C27B0; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Статусная панель -->
+    <GridPane hgap="20" vgap="5">
+        <Label text="Статус:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <Label fx:id="statusLabel" text="⚫ Не запущен" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-font-size: 13px;"/>
+
+        <Label text="Длительность:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <Label fx:id="timerLabel" text="00:00" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-font-family: monospace; -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+
+        <Label text="Запись:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <Label fx:id="recordLabel" text="" GridPane.rowIndex="2" GridPane.columnIndex="1" style="-fx-text-fill: red; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+
+        <Region GridPane.columnIndex="2" GridPane.rowSpan="3" prefWidth="200"/>
+    </GridPane>
+
+    <Separator/>
+
+    <!-- Лог событий -->
+    <Label text="Лог событий:" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <TextArea fx:id="logArea" editable="false" prefHeight="130" wrapText="true" style="-fx-font-family: monospace; -fx-font-size: 12px;"/>
+
+    <!-- Подвал -->
+    <Label text="lab8.2 - P2P Voice Chat" style="-fx-text-fill: gray; -fx-font-size: 10px;" alignment="CENTER"/>
+</VBox>
